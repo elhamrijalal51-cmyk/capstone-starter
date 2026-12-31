@@ -15,21 +15,26 @@ spec:
       labels:
         app: capstone-api
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: {type: RuntimeDefault}
       containers:
         - name: api
-          image: capstone-api:0.1
+          image: capstone-api:0.4
           imagePullPolicy: IfNotPresent
-          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
           envFrom:
             - configMapRef: {name: api-settings}
             - secretRef: {name: api-local}
           ports:
             - containerPort: 8000
-          ports:
-            - containerPort: 8000
           readinessProbe:
             httpGet:
-              path: /health
+              path: /ready
               port: 8000
             initialDelaySeconds: 5
             periodSeconds: 5
