@@ -1,0 +1,7 @@
+# Liste blanche : tout est exclu sauf ce que le Dockerfile copie.
+# Ainsi .git, .venv, __pycache__, .env, tfstate et kubeconfigs ne partent jamais au moteur.
+*
+!requirements.txt
+!app/
+app/**/__pycache__
+app/**/*.pyc
