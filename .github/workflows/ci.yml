@@ -47,4 +47,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/elhamrijal51-cmyk/capstone-starter:main
+          tags: ghcr.io/${{ github.repository_owner }}/capstone-starter:main
